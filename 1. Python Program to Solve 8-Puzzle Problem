@@ -1,0 +1,35 @@
+
+from collections import deque
+
+def solve(start, goal):
+    q = deque([(start, [])])
+    visited = {tuple(start)}
+
+    while q:
+        state, path = q.popleft()
+
+        if state == goal:
+            for step in path + [state]:
+                print(step)
+            return
+
+        z = state.index(0)
+        moves = [-3, 3, -1, 1]
+
+        for m in moves:
+            n = z + m
+            if 0 <= n < 9 and not (m == -1 and z % 3 == 0) and not (m == 1 and z % 3 == 2):
+                new = state[:]
+                new[z], new[n] = new[n], new[z]
+
+                t = tuple(new)
+                if t not in visited:
+                    visited.add(t)
+                    q.append((new, path + [state]))
+
+    print("No solution")
+
+start = [1, 2, 3, 4, 0, 6, 7, 5, 8]
+goal = [1, 2, 3, 4, 5, 6, 7, 8, 0]
+
+solve(start, goal)
